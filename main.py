@@ -4,25 +4,46 @@ import os
 app = Flask(__name__)
 PAGE_TOKEN = os.environ.get("PAGE_TOKEN")
 VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN", "tawhid123")
+
 def get_reply(msg):
     msg = msg.lower()
-    if any(x in msg for x in ["hi", "hello", "hey", "salam", "assalamu"]):
-        return "Assalamu Alaikum! Ami TawhidBot009. Kemon acho?"
-    if "kemon acho" in msg or "kemon" in msg:
-        return "Alhamdulillah ami valo achi! Tumi kemon acho?"
-    if "ki koro" in msg:
-        return "Tumar sathe kotha boltesi! Tumi ki korteso?"
-    if "ke tumi" in msg or "nam ki" in msg:
-        return "Ami TawhidBot009. Tawhid amare banaise!"
-    if "help" in msg:
-        return "Ami ja pari:\n1. Hi likho\n2. Kemon acho likho\n3. Ke tumi likho\n4. Bye likho"
-    if "bye" in msg or "allah hafez" in msg:
-        return "Allah Hafez! Abar kotha hobe InshaAllah!"
-    return f"Bujhlam! Tumi bolso: {msg}\n\nAro kotha bolte 'help' likho!"
+
+    # গান
+    if "গান" in msg or "gaan" in msg:
+        return "কোন গানটা শুনবা? 🎵\n\n১. আমার সোনার বাংলা\n২. তুমি আমার\n৩. একটা ছিলো সোনার কন্যা\n৪. মাঝি\n\nনামটা লিখো, আমি লাইন শোনাই!"
+
+    if "সোনার বাংলা" in msg:
+        return "আমার সোনার বাংলা, আমি তোমায় ভালোবাসি 🎵\nচিরদিন তোমার আকাশ, তোমার বাতাস, আমার প্রাণে বাজায় বাঁশি।"
+    if "তুমি আমার" in msg:
+        return "তুমি আমার মনের মানুষ 🎵\nতুমি ছাড়া আমি শূন্য,\nতোমায় ছাড়া বাঁচবো না।"
+    if "সোনার কন্যা" in msg:
+        return "একটা ছিলো সোনার কন্যা 🎵\nমেঘ বরণ কেশ,\nভাটি অঞ্চলে ছিলো সেই কন্যার দেশ।"
+    if "মাঝি" in msg:
+        return "মাঝি বাইয়া যাও রে 🎵\nঅকূল দরিয়ার মাঝে,\nআমার ভাঙা নাও রে মাঝি\nবাইয়া যাও রে।"
+
+    if any(x in msg for x in ["আসসালামু", "হাই", "হ্যালো", "সালাম"]):
+        return "আসসালামু আলাইকুম! আমি তাওহিদ বট। কেমন আছো?"
+    if "কেমন আছো" in msg or "কেমন" in msg:
+        return "আলহামদুলিল্লাহ আমি ভালো আছি! তুমি কেমন আছো?"
+    if "কি করো" in msg or "কি করতেছো" in msg:
+        return "তোমার সাথে কথা বলতেছি! তুমি কি করতেছো?"
+    if "কে তুমি" in msg or "তোমার নাম" in msg:
+        return "আমি তাওহিদ বট। তাওহিদ আমারে বানাইছে!"
+    if "সাহায্য" in msg or "হেল্প" in msg:
+        return "আমি যা পারি:\n১. হাই লিখো\n২. কেমন আছো লিখো\n৩. গান শোনাও লিখো 🎵\n৪. বাই লিখো"
+    if "ভালো" in msg:
+        return "শুনে খুশি হইলাম! ❤️"
+    if "বাই" in msg or "আল্লাহ হাফেজ" in msg:
+        return "আল্লাহ হাফেজ! আবার কথা হবে ইনশাআল্লাহ!"
+    if "ভালোবাসি" in msg:
+        return "আও! আমিও তোমাকে ভালোবাসি! 😍"
+    return f"বুঝলাম! তুমি বলছো: {msg}\n\nগান শুনতে 'গান শোনাও' লিখো! 🎵"
+
 def send_message(sender_id, text):
     url = f"https://graph.facebook.com/v18.0/me/messages?access_token={PAGE_TOKEN}"
     data = {"recipient": {"id": sender_id}, "message": {"text": text}}
     requests.post(url, json=data)
+
 @app.route('/', methods=['GET'])
 def home():
     return "TawhidBot009 is Running!"
